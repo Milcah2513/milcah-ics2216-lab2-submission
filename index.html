@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Milcah Chacha | ICS2216 Lab 2 Submission</title>
+
+    <meta name="description" content="Milcah Chacha's ICS2216 Lab 2 submission: portfolio website, database design, SQL query evidence, ER diagram and reflection.">
+
+    <style>
+        :root {
+            --primary: #1769aa;
+            --primary-dark: #104d80;
+            --primary-light: #eaf4fc;
+            --background: #f3f7fb;
+            --surface: #ffffff;
+            --text: #243447;
+            --muted: #65758b;
+            --border: #dce6ef;
+            --success: #16794b;
+            --shadow: 0 12px 35px rgba(31, 66, 105, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .brand {
+            color: var(--primary-dark);
+            font-weight: 800;
+            font-size: 17px;
+        }
+
+        .topbar nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #eaf4fc, #ffffff);
+            padding: 75px 20px;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero .eyebrow {
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 5vw, 48px);
+            color: #163b5c;
+            margin: 15px 0;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: 0 auto 22px;
+            color: var(--muted);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .pill {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            padding: 7px 14px;
+            font-size: 12px;
+            color: #38536c;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            border-radius: 7px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .button:hover {
+            background: var(--primary-dark);
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .button.secondary {
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin: 35px auto 70px;
+        }
+
+        .section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 85px;
+        }
+
+        .section-heading {
+            margin-bottom: 20px;
+        }
+
+        .section-heading .number {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            color: #163b5c;
+            font-size: 25px;
+            margin: 4px 0 8px;
+        }
+
+        h3 {
+            color: #234c70;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .info-card {
+            padding: 19px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fbfdff;
+        }
+
+        .info-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .link-card {
+            display: block;
+            padding: 18px;
+            background: var(--primary-light);
+            border: 1px solid #d5e8f8;
+            border-radius: 10px;
+            height: 100%;
+        }
+
+        .link-card strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .link-card span {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid var(--border);
+            text-align: left;
+        }
+
+        th {
+            background: var(--primary-light);
+            color: #174d79;
+        }
+
+        .image-panel {
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            padding: 15px;
+            margin: 18px 0;
+            background: #fbfdff;
+        }
+
+        .image-panel img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 7px;
+            margin-top: 12px;
+        }
+
+        .image-caption {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        .query-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+        }
+
+        .query-card {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px;
+            background: #fff;
+            min-width: 0;
+        }
+
+        .query-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #e7f6ee;
+            color: var(--success);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .notice {
+            border-left: 4px solid var(--primary);
+            background: var(--primary-light);
+            padding: 16px;
+            border-radius: 5px;
+            margin: 18px 0;
+        }
+
+        .reflection {
+            padding: 17px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reflection:last-child {
+            border-bottom: none;
+        }
+
+        .reflection p {
+            margin-bottom: 0;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 9px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .checklist li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: 800;
+            margin-right: 10px;
+        }
+
+        footer {
+            background: #163b5c;
+            color: #e5eef7;
+            text-align: center;
+            padding: 28px 15px;
+            font-size: 13px;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        @media (max-width: 650px) {
+            .topbar {
+                position: static;
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .topbar nav {
+                gap: 10px;
+            }
+
+            .hero {
+                padding: 50px 18px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .query-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media print {
+            body {
+                background: #fff;
+                color: #222;
+            }
+
+            .topbar {
+                position: static;
+            }
+
+            .topbar nav,
+            .no-print {
+                display: none !important;
+            }
+
+            .hero {
+                padding: 35px 15px;
+            }
+
+            .container {
+                width: 100%;
+                margin: 20px auto;
+            }
+
+            .section {
+                box-shadow: none;
+                break-inside: auto;
+                border: 1px solid #ddd;
+                margin-bottom: 15px;
+            }
+
+            .image-panel,
+            .query-card,
+            .reflection {
+                break-inside: avoid;
+            }
+
+            a {
+                color: #174d79;
+            }
+
+            footer {
+                background: #fff;
+                color: #333;
+                border-top: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">MILCAH CHACHA | ICS2216</div>
+
+    <nav aria-label="Main navigation">
+        <a href="#overview">Overview</a>
+        <a href="#website">Website</a>
+        <a href="#database">Database</a>
+        <a href="#queries">SQL Evidence</a>
+        <a href="#reflection">Reflection</a>
+    </nav>
+</header>
+
+<section class="hero" id="overview">
+    <div class="eyebrow">Academic Project Submission</div>
+
+    <h1>Portfolio Website &amp;<br>Database Implementation</h1>
+
+    <p>
+        A presentation of my ICS2216 Lab 2 work, covering the
+        development of a personal portfolio website, relational
+        database design, SQL queries, implementation evidence
+        and reflection.
+    </p>
+
+    <a class="button" href="https://milcah-chacha-portfolio-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
+        Visit Live Portfolio
+    </a>
+
+    <div class="hero-meta">
+        <span class="pill">Student: Milcah Chacha</span>
+        <span class="pill">Reg. No: SCB225-0278/2025</span>
+        <span class="pill">Programme: Applied Biology</span>
+        <span class="pill">Unit: ICS2216</span>
+    </div>
+</section>
+
+<main class="container">
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="number">Introduction</div>
+            <h2>About This Submission</h2>
+        </div>
+
+        <p>
+            This submission documents the development of my personal
+            portfolio website and the supporting database for the
+            ICS2216 Lab 2 assignment. The project brings together
+            frontend development, backend processing, relational
+            database design and practical SQL operations.
+        </p>
+
+        <p>
+            The portfolio presents my academic background, skills,
+            hobbies, movie interests and contact information. The
+            database stores structured portfolio information and
+            submitted enquiries.
+        </p>
+
+        <div class="notice">
+            <strong>Submission format:</strong>
+            This public report provides links and visual evidence.
+            The complete project source files and private database
+            deliverables are maintained in the separate submission ZIP.
+        </div>
+    </section>
+
+    <section class="section" id="website">
+        <div class="section-heading">
+            <div class="number">01 | Portfolio Website</div>
+            <h2>Live Website and Project Pages</h2>
+            <p class="muted">
+                The portfolio is hosted online and can be accessed
+                using the link below.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <h3>Live Portfolio Website</h3>
+            <p>
+                <a href="https://milcah-chacha-portfolio-frontend.vercel.app/"
+                   target="_blank" rel="noopener noreferrer">
+                    https://milcah-chacha-portfolio-frontend.vercel.app/
+                </a>
+            </p>
+            <span class="status">Published online</span>
+        </div>
+
+        <h3 style="margin-top:25px;">Portfolio Pages</h3>
+
+        <div class="grid">
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <strong>Home Page</strong>
+                <span>Introduction and personal profile.</span>
+            </a>
+
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/academic.html" target="_blank" rel="noopener noreferrer">
+                <strong>Academic Page</strong>
+                <span>Educational background and academic information.</span>
+            </a>
+
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/assignment.html" target="_blank" rel="noopener noreferrer">
+                <strong>Assignment Page</strong>
+                <span>Academic assignment content.</span>
+            </a>
+
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/hobbies.html" target="_blank" rel="noopener noreferrer">
+                <strong>Hobbies Page</strong>
+                <span>Personal interests and recreational activities.</span>
+            </a>
+
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/movies.html" target="_blank" rel="noopener noreferrer">
+                <strong>Movies Page</strong>
+                <span>Top five movie selections.</span>
+            </a>
+
+            <a class="link-card" href="https://milcah-chacha-portfolio-frontend.vercel.app/contact.html" target="_blank" rel="noopener noreferrer">
+                <strong>Contact Page</strong>
+                <span>Contact information and enquiry form.</span>
+            </a>
+        </div>
+
+        <div class="notice">
+            The complete HTML, CSS, JavaScript, images and backend
+            project files are included in the private assignment ZIP.
+        </div>
+    </section>
+
+    <section class="section" id="database">
+        <div class="section-heading">
+            <div class="number">02 | Database Design</div>
+            <h2>Entity Relationship Diagram</h2>
+        </div>
+
+        <p>
+            The portfolio database was designed using a relational
+            structure. It contains five tables that organise profile
+            information, skills, hobbies, movies and enquiries.
+        </p>
+
+        <div class="image-panel">
+            <h3>Database ER Diagram</h3>
+            <img src="assets/images/ER_Diagram.png"
+                 alt="Entity relationship diagram showing the five portfolio database tables and their relationships">
+            <p class="image-caption">
+                Figure 1: Entity Relationship Diagram for the portfolio database.
+            </p>
+        </div>
+
+        <h3>Database Tables and Keys</h3>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Table</th>
+                        <th>Primary Key</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>profile</td>
+                        <td>profile_id</td>
+                        <td>Stores the main portfolio profile.</td>
+                    </tr>
+                    <tr>
+                        <td>skill</td>
+                        <td>skill_id</td>
+                        <td>Stores the profile's skills.</td>
+                    </tr>
+                    <tr>
+                        <td>hobby</td>
+                        <td>hobby_id</td>
+                        <td>Stores personal hobbies.</td>
+                    </tr>
+                    <tr>
+                        <td>movie</td>
+                        <td>movie_id</td>
+                        <td>Stores movie selections and rankings.</td>
+                    </tr>
+                    <tr>
+                        <td>enquiry</td>
+                        <td>enquiry_id</td>
+                        <td>Stores contact form enquiries.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The related tables use <strong>profile_id</strong> as a
+            foreign key referencing <strong>profile(profile_id)</strong>.
+            These relationships help maintain referential integrity
+            and connect records to the relevant profile.
+        </p>
+
+        <div class="notice">
+            <strong>Database file:</strong>
+            The actual <code>portfolio.db</code> file is included
+            in the assignment ZIP, together with the database project
+            file. It is not exposed in this public report.
+        </div>
+    </section>
+
+    <section class="section" id="queries">
+        <div class="section-heading">
+            <div class="number">03 | SQL Implementation</div>
+            <h2>Five SQL Queries and Results</h2>
+            <p class="muted">
+                The following screenshots provide evidence of the
+                SQL queries executed against the portfolio database.
+            </p>
+        </div>
+
+        <div class="query-grid">
+
+            <article class="query-card">
+                <h3>Query 1: Profile Information</h3>
+                <p class="muted">
+                    Retrieves the profile record stored in the database.
+                </p>
+                <img src="assets/images/Query_1_Profile.png"
+                     alt="Screenshot showing the first SQL query retrieving profile information and its result">
+                <p class="image-caption">Figure 2: Profile query and result.</p>
+            </article>
+
+            <article class="query-card">
+                <h3>Query 2: Movies Ranked</h3>
+                <p class="muted">
+                    Retrieves movie records in ranking order.
+                </p>
+                <img src="assets/images/Query_2_Movies_Ranked.png"
+                     alt="Screenshot showing the SQL query and result for movies ranked">
+                <p class="image-caption">Figure 3: Ranked movies query and result.</p>
+            </article>
+
+            <article class="query-card">
+                <h3>Query 3: Movies After 2010</h3>
+                <p class="muted">
+                    Filters movie records released after 2010.
+                </p>
+                <img src="assets/images/Query_3_Movies_After_2010.png"
+                     alt="Screenshot showing the SQL query and result for movies released after 2010">
+                <p class="image-caption">Figure 4: Movies after 2010 query and result.</p>
+            </article>
+
+            <article class="query-card">
+                <h3>Query 4: Profile and Hobbies JOIN</h3>
+                <p class="muted">
+                    Uses a JOIN to retrieve related profile and hobby information.
+                </p>
+                <img src="assets/images/Query_4_Profile_Hobbies_Join.png"
+                     alt="Screenshot showing the SQL JOIN query and the resulting profile and hobby records">
+                <p class="image-caption">Figure 5: Profile and hobbies JOIN query.</p>
+            </article>
+
+            <article class="query-card">
+                <h3>Query 5: Skill Count</h3>
+                <p class="muted">
+                    Counts the skill records associated with the profile.
+                </p>
+                <img src="assets/images/Query_5_Skill_Count.png"
+                     alt="Screenshot showing the SQL query counting the profile's skills and its result">
+                <p class="image-caption">Figure 6: Skill count query and result.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="number">04 | PHP Implementation</div>
+            <h2>Contact Form and Administration</h2>
+        </div>
+
+        <p>
+            The project includes a PHP implementation that demonstrates
+            how contact enquiries can be processed and stored using
+            an SQLite database. The form submission process validates
+            input and uses prepared statements when inserting records.
+        </p>
+
+        <div class="grid">
+            <div class="info-card">
+                <h3>Contact Processing</h3>
+                <p>
+                    Receives submitted enquiries, validates the input
+                    and stores accepted records in the database.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Database Connection</h3>
+                <p>
+                    Uses PHP PDO with SQLite to connect to the
+                    portfolio database.
+                </p>
+            </div>
+
+            <div class="info-card">
+                <h3>Administration Dashboard</h3>
+                <p>
+                    Provides an administrative view for reviewing
+                    submitted enquiries.
+                </p>
+            </div>
+        </div>
+
+        <div class="notice">
+            The PHP source files and local implementation are included
+            in the assignment ZIP. They are not published in this
+            public report. Login credentials and private configuration
+            files must remain confidential.
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="number">05 | Testing and Verification</div>
+            <h2>Database Testing Results</h2>
+        </div>
+
+        <p>
+            The database was populated and tested to verify that
+            records could be stored and retrieved from the five tables.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Database Table</th>
+                        <th>Verified Record Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>profile</td><td>1</td></tr>
+                    <tr><td>skill</td><td>5</td></tr>
+                    <tr><td>hobby</td><td>3</td></tr>
+                    <tr><td>movie</td><td>5</td></tr>
+                    <tr><td>enquiry</td><td>2</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p>
+            The SQLite foreign key integrity check was also executed
+            using <code>PRAGMA foreign_key_check;</code> and returned
+            zero rows, indicating that no foreign key violations
+            were reported at the time of testing.
+        </p>
+
+        <span class="status">Testing completed locally</span>
+    </section>
+
+    <section class="section" id="reflection">
+        <div class="section-heading">
+            <div class="number">06 | Personal Reflection</div>
+            <h2>Reflection on the Lab 2 Assignment</h2>
+            <p class="muted">
+                Responses to the six reflection questions.
+            </p>
+        </div>
+
+        <article class="reflection">
+            <h3>1. What happens when someone types a website address into a phone?</h3>
+            <p>
+                When a user enters my portfolio website address, the
+                phone's browser acts as the client and requests the
+                website. The Domain Name System (DNS) translates the
+                domain name into the server's IP address. The browser
+                then establishes a secure HTTPS connection and sends
+                a request to the server. The server responds with the
+                website's files, and the browser processes and displays
+                the pages to the user.
+            </p>
+        </article>
+
+        <article class="reflection">
+            <h3>2. What is the difference between a static and a dynamic website?</h3>
+            <p>
+                A static website displays content that generally remains
+                the same unless its files are manually updated. A dynamic
+                website can respond to user actions and work with
+                information stored in a database. In my portfolio, the
+                profile and academic information are mainly static,
+                while the contact form processes enquiries and stores
+                them in the database. The administrator can then view
+                submitted enquiries through the dashboard.
+            </p>
+        </article>
+
+        <article class="reflection">
+            <h3>3. Why use a separate CSS file?</h3>
+            <p>
+                I used a separate CSS file to control the appearance
+                of the website independently of its HTML structure.
+                This allows multiple pages to share the same colours,
+                fonts, spacing and navigation styles. It also makes
+                the website easier to maintain because a design change
+                can be made in one place. Separating CSS from HTML
+                improves organisation and reduces repeated code.
+            </p>
+        </article>
+
+        <article class="reflection">
+            <h3>4. Which accessibility and responsive design choices did you make?</h3>
+            <p>
+                I used meaningful alternative text for images so that
+                users relying on screen readers can understand their
+                purpose. I included clear navigation and form labels
+                to make the website easier to use. I also used
+                responsive styling so that page layouts can adjust
+                to different screen sizes, including phones and
+                computers. These choices improve usability and make
+                the portfolio more accessible to different users.
+            </p>
+        </article>
+
+        <article class="reflection">
+            <h3>5. Which fields are primary keys and foreign keys, and why are they needed?</h3>
+            <p>
+                Each database table has its own primary key, such as
+                profile_id, skill_id, hobby_id, movie_id and enquiry_id.
+                These keys uniquely identify records and prevent
+                ambiguity when retrieving information. The profile_id
+                field in the related tables acts as a foreign key
+                referencing profile(profile_id). Primary and foreign
+                keys maintain relationships between tables and help
+                preserve data integrity.
+            </p>
+        </article>
+
+        <article class="reflection">
+            <h3>6. Which personal information did you choose not to publish, and why?</h3>
+            <p>
+                I chose not to publish sensitive personal information
+                such as my home address, identification numbers and
+                private records. I also avoided exposing passwords,
+                login credentials and other confidential information.
+                This helps protect my privacy and reduces the risk
+                of identity theft or unauthorised access. I included
+                only information appropriate for an academic and
+                professional portfolio.
+            </p>
+        </article>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="number">07 | Submission Checklist</div>
+            <h2>Assignment Deliverables</h2>
+        </div>
+
+        <ul class="checklist">
+            <li>Live portfolio website link provided.</li>
+            <li>Complete portfolio folder with HTML, CSS and images included in the ZIP.</li>
+            <li>portfolio.db included in the ZIP.</li>
+            <li>Five SQL query screenshots displayed in this report.</li>
+            <li>Entity Relationship Diagram displayed in this report.</li>
+            <li>Reflection answering all six questions included.</li>
+            <li>PHP implementation files included in the ZIP.</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <div class="section-heading">
+            <div class="number">Conclusion</div>
+            <h2>Project Summary</h2>
+        </div>
+
+        <p>
+            This assignment provided practical experience in building
+            a portfolio website, organising web content, connecting
+            application functionality to a database and writing SQL
+            queries. It also strengthened my understanding of website
+            accessibility, responsive design, relational database
+            relationships and data privacy.
+        </p>
+
+        <p>
+            The live portfolio and supporting evidence demonstrate
+            the work completed for the ICS2216 Lab 2 assignment.
+        </p>
+    </section>
+
+    <div class="no-print" style="text-align:center; margin:30px 0;">
+        <button class="button" onclick="window.print()"
+                style="border:0; cursor:pointer;">
+            Print / Save Report as PDF
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    <p><strong>Milcah Chacha | ICS2216 Lab 2</strong></p>
+    <p>Portfolio Website and Database Implementation</p>
+    <p>Academic Submission Report</p>
+</footer>
+
+</body>
+</html>
+
