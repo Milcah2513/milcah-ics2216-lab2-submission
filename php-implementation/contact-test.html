@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Milcah Chacha | Contact Form Demonstration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f8fc;
+            color: #263445;
+            margin: 0;
+            padding: 40px 16px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+        }
+
+        h1 {
+            color: #1768b5;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd6e0;
+            border-radius: 6px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            background: #1768b5;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #10528f;
+        }
+
+        .note {
+            color: #637386;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Contact Milcah Chacha</h1>
+
+        <p class="note">
+            Use this demonstration form to submit an enquiry.
+            The PHP backend processes and stores valid submissions.
+        </p>
+
+        <form action="submit.php" method="POST">
+
+            <label for="sender_name">Your Name</label>
+            <input
+                type="text"
+                id="sender_name"
+                name="sender_name"
+                maxlength="100"
+                required
+            >
+
+            <label for="sender_email">Your Email</label>
+            <input
+                type="email"
+                id="sender_email"
+                name="sender_email"
+                maxlength="150"
+                required
+            >
+
+            <label for="message">Your Message</label>
+            <textarea
+                id="message"
+                name="message"
+                maxlength="5000"
+                required
+            ></textarea>
+
+            <button type="submit">Send Enquiry</button>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
